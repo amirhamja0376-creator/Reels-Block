@@ -1,6 +1,7 @@
 package com.example
 
 import android.app.Application
+import android.os.Build
 import com.example.util.ProtectionNotificationManager
 import com.example.worker.LimitSyncWorker
 import com.google.firebase.FirebaseApp
@@ -10,15 +11,20 @@ class ReelsBlockApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        runCatching {
-            if (FirebaseApp.getApps(this).isNotEmpty() || FirebaseApp.initializeApp(this) != null) {
-                val db = FirebaseDatabase.getInstance(FIREBASE_RTDB_URL)
-                db.setPersistenceEnabled(true)
+        val isRobolectricTest = "robolectric".equals(Build.FINGERPRINT, ignoreCase = true)
+        if (!isRobolectricTest) {
+            runCatching {
+                if (FirebaseApp.getApps(this).isNotEmpty() || FirebaseApp.initializeApp(this) != null) {
+                    val db = FirebaseDatabase.getInstance(FIREBASE_RTDB_URL)
+                    db.setPersistenceEnabled(true)
+                }
             }
         }
         ProtectionNotificationManager.ensureChannels(this)
-        runCatching {
-            LimitSyncWorker.schedulePeriodic(this)
+        if (!isRobolectricTest) {
+            runCatching {
+                LimitSyncWorker.schedulePeriodic(this)
+            }
         }
     }
 

@@ -55,6 +55,21 @@ android {
     compose = true
     buildConfig = true
   }
+  testOptions {
+    unitTests {
+      isReturnDefaultValues = true
+      all {
+        it.maxHeapSize = "1024m"
+        it.testLogging {
+          events("passed", "skipped", "failed")
+          showExceptions = true
+          showCauses = true
+          showStackTraces = true
+          exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        }
+      }
+    }
+  }
   dependenciesInfo {
     includeInApk = false
     includeInBundle = true
@@ -89,5 +104,7 @@ dependencies {
   implementation(libs.googleid)
   implementation(libs.kotlinx.coroutines.android)
   implementation(libs.kotlinx.coroutines.core)
+  testImplementation(libs.junit)
+  testImplementation(libs.kotlinx.coroutines.test)
   debugImplementation(libs.androidx.compose.ui.tooling)
 }

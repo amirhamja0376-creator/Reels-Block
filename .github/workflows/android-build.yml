@@ -66,11 +66,22 @@ jobs:
             "platforms;android-36" \
             "build-tools;36.0.0"
 
+      - name: Cache Robolectric runtime artifacts
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: ${{ runner.os }}-robolectric-sdk36-v1
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
       - name: Ensure Gradle Wrapper is executable
         run: chmod +x gradlew
+
+      - name: Verify Firebase configuration files
+        run: |
+          test -f app/google-services.json
+          test -f admin/google-services.json
 
       - name: Generate temporary debug keystore if missing
         run: |
@@ -87,10 +98,22 @@ jobs:
           fi
 
       - name: Run unit tests
-        run: ./gradlew testDebugUnitTest --no-daemon
+        run: ./gradlew :app:testDebugUnitTest :admin:testDebugUnitTest --no-daemon --stacktrace
 
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon
+      - name: Upload unit test reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-reports
+          path: |
+            app/build/reports/tests/
+            admin/build/reports/tests/
+            app/build/test-results/
+            admin/build/test-results/
+          if-no-files-found: ignore
+
+      - name: Build Debug APKs
+        run: ./gradlew :app:assembleDebug :admin:assembleDebug --no-daemon --stacktrace
 
       - name: Verify and package both Debug APKs
         run: |
