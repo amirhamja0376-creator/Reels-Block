@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "219371774452",
+    "firebase_url": "https://guidebookbd-default-rtdb.firebaseio.com",
+    "project_id": "guidebookbd",
+    "storage_bucket": "guidebookbd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:219371774452:android:75f055de0bc0de990b99a1",
+        "android_client_info": {
+          "package_name": "com.aistudio.reelsblock.hmedu"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "219371774452-3vtumfsa16p9c091pgr0stq5stv9ngh1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.reelsblock.hmedu",
+            "certificate_hash": "fcdd536c5aa114649e291492b11a812f45bbc97f"
+          }
+        },
+        {
+          "client_id": "219371774452-3370s7u78buot5s7do1a5b5cq5jp1bkp.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCW9Ch7uRnpHhHhtN9UIW9AlPBoKwDyLA8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "219371774452-3370s7u78buot5s7do1a5b5cq5jp1bkp.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

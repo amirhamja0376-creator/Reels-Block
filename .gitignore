@@ -1,0 +1,33 @@
+# Gradle & Build Outputs
+.gradle/
+.kotlin/
+build/
+app/build/
+.build-outputs/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Local Machine & IDE Config
+local.properties
+*.iml
+.idea/
+.DS_Store
+
+# Secrets & Signing Keystores
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+debug.keystore
+
+# Keep Gradle Wrapper JAR tracked
+!gradle/wrapper/gradle-wrapper.jar
+
+# Firebase CLI Logs
+*-debug.log

@@ -1,0 +1,6 @@
+{
+  "name": "Reels Block",
+  "description": "Smart short-form video blocker for Instagram Reels, Facebook Reels, and Shorts. Developed by Hamja Edu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

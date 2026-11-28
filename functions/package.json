@@ -1,0 +1,12 @@
+{
+  "name": "reels-block-functions",
+  "description": "Trusted Firebase Cloud Functions for Reels Block (Hamja Edu) - guidebookbd",
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "firebase-admin": "^13.0.1",
+    "firebase-functions": "^6.0.1"
+  }
+}

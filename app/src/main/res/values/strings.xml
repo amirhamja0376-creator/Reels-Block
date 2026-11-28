@@ -1,0 +1,50 @@
+<resources>
+    <string name="app_name">Reels Block</string>
+    <string name="brand_created_by">Created by Hamja Edu</string>
+    <string name="brand_developed_by">Developed by Hamja Edu.</string>
+    <string name="brand_mission">Helping people build better digital habits through technology.</string>
+    <string name="accessibility_service_label">Reels Block Protection</string>
+    <string name="accessibility_service_description">Reels Block uses the Accessibility Service exclusively to detect when you open short-form video feeds (such as Instagram Reels, Facebook Reels, or YouTube Shorts) in your selected apps and automatically navigate back. No personal content, passwords, or messages are ever read, stored, or transmitted.</string>
+
+    <!-- Navigation & Screen Titles -->
+    <string name="cd_app_logo">Reels Block shield logo</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_settings">Open settings</string>
+    <string name="title_dashboard">Reels Block</string>
+    <string name="title_settings">Settings</string>
+    <string name="title_supported_apps">Supported Apps</string>
+    <string name="title_permissions">Permission Management</string>
+    <string name="title_about">About Hamja Edu</string>
+    <string name="title_privacy">Privacy Policy</string>
+
+    <!-- Statuses -->
+    <string name="status_active">Protection Active</string>
+    <string name="status_active_subtitle">Monitoring selected apps for short-form video feeds</string>
+    <string name="status_service_inactive">Action Required — Service Inactive</string>
+    <string name="status_service_inactive_subtitle">Blocking cannot work until the Reels Block Accessibility Service is enabled in Android Settings.</string>
+    <string name="status_paused">Protection Paused</string>
+    <string name="status_paused_subtitle">Turn on protection to automatically restrict Reels and Shorts.</string>
+
+    <!-- Notification strings -->
+    <string name="notif_channel_status_name">Protection Status</string>
+    <string name="notif_channel_status_desc">Reliable status alerts when Reels Block protection is enabled or disabled</string>
+    <string name="notif_channel_alerts_name">Block Alerts</string>
+    <string name="notif_channel_alerts_desc">Notifications when a short-form video feed is blocked</string>
+    <string name="notif_protection_active_title">Reels Block Active</string>
+    <string name="notif_protection_inactive_service_title">Reels Block Service Needed</string>
+    <string name="notif_protection_paused_title">Reels Block Paused</string>
+    <string name="notif_protection_paused_body">Short-form video protection is turned off. Tap to re-enable.</string>
+    <string name="notif_channel_vpn_name">Website Blocker VPN</string>
+    <string name="notif_channel_vpn_desc">Local DNS filtering service for blocking distracting websites</string>
+    <string name="notif_channel_study_name">Study &amp; Limit Alerts</string>
+    <string name="notif_channel_study_desc">App time limit warnings, study reminders, and educational updates</string>
+
+    <!-- New Feature Titles & Labels -->
+    <string name="title_auth">Sign In to Reels Block</string>
+    <string name="title_profile">My Profile</string>
+    <string name="title_admin">Admin Control Center</string>
+    <string name="title_edu_feed">Educational Reels</string>
+    <string name="title_website_blocker">Website Blocker</string>
+    <string name="cd_profile_avatar">User profile photo</string>
+    <string name="cd_admin_panel">Open Admin Dashboard</string>
+</resources>

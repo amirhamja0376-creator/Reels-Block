@@ -1,0 +1,104 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "users": {
+      ".read": "auth != null && auth.token.admin === true",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+        ".write": "auth != null && (auth.token.admin === true || (auth.uid === $uid && newData.child('role').val() === 'user' && (!data.exists() ? newData.child('status').val() === 'active' : (newData.child('status').val() === data.child('status').val() && newData.child('createdAt').val() === data.child('createdAt').val()))))",
+        "role": {
+          ".validate": "newData.val() === 'user' || auth.token.admin === true"
+        },
+        "status": {
+          ".validate": "newData.val() === 'active' || newData.val() === 'suspended'"
+        }
+      }
+    },
+
+    "user_limits": {
+      ".read": "auth != null && auth.token.admin === true",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+        ".write": "auth != null && auth.token.admin === true",
+        "$dateOrKey": {
+          "$appId": {
+            "usedMinutes": {
+              ".write": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+              ".validate": "newData.isNumber() && newData.val() >= 0"
+            },
+            "lastResetDate": {
+              ".write": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+              ".validate": "newData.isString()"
+            }
+          }
+        }
+      }
+    },
+
+    "website_restrictions": {
+      ".read": "auth != null && auth.token.admin === true",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+        ".write": "auth != null && auth.token.admin === true"
+      }
+    },
+
+    "youtube_restrictions": {
+      ".read": "auth != null && auth.token.admin === true",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+        ".write": "auth != null && auth.token.admin === true"
+      }
+    },
+
+    "study_schedules": {
+      ".read": "auth != null && auth.token.admin === true",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+        ".write": "auth != null && (auth.uid === $uid || auth.token.admin === true)"
+      }
+    },
+
+    "activity_logs": {
+      ".read": "auth != null && auth.token.admin === true",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+        ".write": "auth != null && (auth.uid === $uid || auth.token.admin === true)"
+      }
+    },
+
+    "motivational_messages": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.admin === true"
+    },
+
+    "educational_videos": {
+      ".read": "auth != null",
+      "$videoId": {
+        ".write": "auth != null && auth.token.admin === true",
+        "likes": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid"
+          }
+        },
+        "saves": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid"
+          }
+        }
+      }
+    },
+
+    "admin_settings": {
+      ".read": "auth != null && auth.token.admin === true",
+      ".write": "auth != null && auth.token.admin === true"
+    },
+
+    "notifications_outbox": {
+      ".read": "auth != null && (auth.token.admin === true)",
+      ".write": "auth != null && auth.token.admin === true"
+    }
+  }
+}
